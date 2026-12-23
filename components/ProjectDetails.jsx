@@ -73,17 +73,14 @@ const ProjectDetails = ({ project }) => {
     github,
     screenshots = [],
     video,
+    videoPoster,
   } = project;
+
+  // Videos are either files in /public or Google Drive links
+  const isLocalVideo = video?.startsWith("/");
 
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [isFading, setIsFading] = useState(false);
-
-  useEffect(() => {
-    setIsFading(true);
-    const timer = setTimeout(() => setIsFading(false), 200);
-    return () => clearTimeout(timer);
-  }, [activeImageIndex]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -184,8 +181,8 @@ const ProjectDetails = ({ project }) => {
                 alt={name}
                 width={400}
                 height={300}
-                className="rounded-xl object-contain max-h-[85%] w-auto shadow-sm"
-                priority
+                className="rounded-xl object-contain max-h-[85%] w-auto shadow-xs"
+                preload
               />
             </div>
           </div>
@@ -259,12 +256,25 @@ const ProjectDetails = ({ project }) => {
                 <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">Video Cast</h4>
                 <div className="rounded-2xl border border-border/40 overflow-hidden bg-muted/10 shadow-md">
                   <div className="relative w-full aspect-video">
-                    <iframe
-                      src={`https://drive.google.com/file/d/${extractGdriveId(video)}/preview`}
-                      className="absolute inset-0 w-full h-full border-none"
-                      allow="autoplay"
-                      allowFullScreen
-                    />
+                    {isLocalVideo ? (
+                      <video
+                        src={video}
+                        poster={videoPoster}
+                        className="absolute inset-0 w-full h-full"
+                        controls
+                        playsInline
+                        preload="none"
+                        aria-label={`${name} demo video`}
+                      />
+                    ) : (
+                      <iframe
+                        src={`https://drive.google.com/file/d/${extractGdriveId(video)}/preview`}
+                        title={`${name} demo video`}
+                        className="absolute inset-0 w-full h-full border-none"
+                        allow="autoplay"
+                        allowFullScreen
+                      />
+                    )}
                   </div>
                   <div className="flex items-center justify-between px-6 py-4 bg-muted/20 border-t border-border/30">
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -278,7 +288,7 @@ const ProjectDetails = ({ project }) => {
                       className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                     >
                       <ExternalLink size={12} />
-                      Open in Drive
+                      {isLocalVideo ? "Open Video" : "Open in Drive"}
                     </a>
                   </div>
                 </div>
@@ -297,16 +307,17 @@ const ProjectDetails = ({ project }) => {
                     className="relative w-full max-w-3xl aspect-[16/10] rounded-2xl border border-border/40 overflow-hidden bg-muted/20 flex items-center justify-center p-4 cursor-zoom-in shadow-md hover:shadow-lg transition-all duration-300 group/featured"
                   >
                     <Image
+                      key={activeImageIndex}
                       src={screenshots[activeImageIndex].src}
                       alt={screenshots[activeImageIndex].label}
                       fill
-                      className={`object-contain transition-opacity duration-200 ${isFading ? "opacity-0" : "opacity-100"}`}
-                      sizes="(max-w-1024px) 100vw, 800px"
-                      priority
+                      className="object-contain animate-in fade-in-0 duration-200"
+                      sizes="(max-width: 1024px) 100vw, 800px"
+                      preload
                     />
                     {/* Hover zoom indicator overlay */}
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover/featured:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
-                      <span className="text-[10px] font-semibold text-white bg-black/60 px-3 py-1.5 rounded-full backdrop-blur-sm shadow-sm">
+                      <span className="text-[10px] font-semibold text-white bg-black/60 px-3 py-1.5 rounded-full backdrop-blur-xs shadow-xs">
                         Click to Zoom
                       </span>
                     </div>
@@ -349,7 +360,7 @@ const ProjectDetails = ({ project }) => {
                       <SwiperSlide key={i} className="h-auto">
                         <button
                           onClick={() => setActiveImageIndex(i)}
-                          className={`relative w-full aspect-video rounded-lg overflow-hidden border-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                          className={`relative w-full aspect-video rounded-lg overflow-hidden border-2 transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
                             activeImageIndex === i
                               ? "border-primary shadow-md ring-2 ring-primary/20 scale-[0.98] opacity-100"
                               : "border-border/50 hover:border-primary/50 opacity-60 hover:opacity-100"
@@ -412,7 +423,7 @@ const ProjectDetails = ({ project }) => {
                 fill
                 className="object-contain"
                 sizes="85vw"
-                priority
+                preload
               />
             </div>
             <p className="text-white/90 text-sm font-medium tracking-wide">

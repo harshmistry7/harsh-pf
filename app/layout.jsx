@@ -8,9 +8,9 @@ const outfit = Outfit({ subsets: ["latin"] });
 
 export const metadata = {
   metadataBase: new URL("https://harsh-mistry.vercel.app"),
-  title: "Harsh Mistry (harshmistry / harshmisty) | Freelance ERP Developer | Software Developer | Data Engineer",
+  title: "Harsh Mistry | Software Engineer & Full Stack Developer",
   description:
-    "Official portfolio of Harsh Mistry (harshmistry / harshmisty) — a passionate Freelance Software Developer & Data Engineer specializing in custom ERP solutions, full-stack web applications, and data pipeline integrations.",
+    "Official portfolio of Harsh Mistry — a Software Engineer specializing in full-stack web applications, custom ERP solutions, and cloud integrations.",
   keywords: [
     "Harsh Mistry",
     "harshmistry",
@@ -19,8 +19,8 @@ export const metadata = {
     "ERP Developer",
     "Custom ERP Solutions",
     "Enterprise Resource Planning",
+    "Software Engineer",
     "Software Developer",
-    "Data Engineer",
     "Full Stack Developer",
     "AI Developer",
     "Machine Learning",
@@ -41,9 +41,9 @@ export const metadata = {
     canonical: "https://harsh-mistry.vercel.app",
   },
   openGraph: {
-    title: "Harsh Mistry (harshmistry / harshmisty) | Freelance ERP & Software Portfolio",
+    title: "Harsh Mistry | Freelance ERP & Software Portfolio",
     description:
-      "Discover the portfolio of Harsh Mistry (harshmistry / harshmisty) — showcasing expertise in freelance custom ERP systems, full-stack web development, and data engineering.",
+      "Discover the portfolio of Harsh Mistry — showcasing expertise in software engineering, full-stack web development, and custom ERP systems.",
     url: "https://harsh-mistry.vercel.app",
     siteName: "Harsh Mistry Portfolio",
     images: [
@@ -59,9 +59,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harsh Mistry (harshmistry / harshmisty) | Freelance ERP Developer Portfolio",
+    title: "Harsh Mistry | Freelance ERP Developer Portfolio",
     description:
-      "Explore Harsh Mistry’s portfolio featuring freelance custom ERP development, AI/ML workflows, and cloud-based data solutions.",
+      "Explore Harsh Mistry’s portfolio featuring freelance custom ERP development, AI/ML workflows, and cloud-based applications.",
     images: ["https://harsh-mistry.vercel.app/og-image.jpg"],
     creator: "@harshmistry",
   },
@@ -82,9 +82,9 @@ export default function RootLayout({ children }) {
     alternateName: ["harshmistry", "harshmisty"],
     url: "https://harsh-mistry.vercel.app",
     image: "https://harsh-mistry.vercel.app/og-image.jpg",
-    jobTitle: "Freelance ERP Developer & Data Engineer",
+    jobTitle: "Software Engineer",
     description:
-      "Freelance Software Developer specializing in Custom ERP Systems, Full Stack Web Development, and Data Engineering solutions.",
+      "Software Engineer specializing in Full Stack Web Development, Custom ERP Systems, and Cloud solutions.",
     sameAs: [
       "https://github.com/harshmistry7",
       "https://www.linkedin.com/in/harsh-mistry7/",
@@ -99,7 +99,7 @@ export default function RootLayout({ children }) {
       "Enterprise Resource Planning",
       "Freelance Software Development",
       "Full Stack Development",
-      "Data Engineering",
+      "Software Engineering",
       "Artificial Intelligence",
       "Machine Learning",
       "React",
@@ -124,7 +124,7 @@ export default function RootLayout({ children }) {
       "query-input": "required name=search_term_string",
     },
     description:
-      "Official portfolio website of Harsh Mistry (harshmistry / harshmisty) — showcasing custom ERP systems, freelance web development, AI/ML, and cloud-based applications.",
+      "Official portfolio website of Harsh Mistry — showcasing custom ERP systems, freelance web development, AI/ML, and cloud-based applications.",
     publisher: {
       "@type": "Person",
       name: "Harsh Mistry",

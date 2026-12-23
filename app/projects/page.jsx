@@ -2,16 +2,16 @@ import { projectData } from "@/data/projectsData";
 import ProjectsClient from "@/components/ProjectsClient";
 
 export const metadata = {
-  title: "Projects | Harsh Mistry (harshmistry / harshmisty) | Portfolio",
+  title: "Projects | Harsh Mistry",
   description:
-    "Explore the engineering and software development projects of Harsh Mistry (harshmistry / harshmisty). Showcase of full-stack apps, data pipelines, AI integrations, and cloud solutions.",
+    "Explore the engineering and software development projects of Harsh Mistry. Showcase of full-stack apps, business systems, AI integrations, and cloud solutions.",
   alternates: {
     canonical: "https://harsh-mistry.vercel.app/projects",
   },
   openGraph: {
-    title: "Projects by Harsh Mistry (harshmistry / harshmisty)",
+    title: "Projects by Harsh Mistry",
     description:
-      "Explore full-stack web and data engineering portfolio projects built by Harsh Mistry (harshmistry / harshmisty).",
+      "Explore full-stack web and software engineering portfolio projects built by Harsh Mistry.",
     url: "https://harsh-mistry.vercel.app/projects",
     type: "website",
   },
@@ -22,7 +22,7 @@ const Projects = () => {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Projects Showcase by Harsh Mistry",
-    "description": "A collection of software development, AI, and data engineering projects by Harsh Mistry (harshmistry / harshmisty).",
+    "description": "A collection of software development, AI, and web projects by Harsh Mistry.",
     "url": "https://harsh-mistry.vercel.app/projects",
     "creator": {
       "@type": "Person",
@@ -31,7 +31,7 @@ const Projects = () => {
     },
     "about": {
       "@type": "Thing",
-      "name": "Software Engineering, AI/ML, and Data Engineering Projects"
+      "name": "Software Engineering, Web Development, and AI/ML Projects"
     },
     "mainEntity": {
       "@type": "ItemList",

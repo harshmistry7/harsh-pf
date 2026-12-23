@@ -1,6 +1,6 @@
 # Harsh Mistry (harshmistry / harshmisty)
 
-Professional Freelance Software Developer and Data Engineer specializing in custom Enterprise Resource Planning (ERP) systems, full-stack web applications, automated business workflows, and robust ETL/ELT pipelines.
+Software Engineer specializing in full-stack web applications, custom Enterprise Resource Planning (ERP) systems, and automated business workflows.
 
 ## Core Keywords
 - Freelance ERP Developer
@@ -11,8 +11,8 @@ Professional Freelance Software Developer and Data Engineer specializing in cust
 - Harsh Mistry
 - harshmistry
 - harshmisty
+- Software Engineer
 - Software Developer
-- Data Engineer
 
 ## Alternate Names
 - harshmistry

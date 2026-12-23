@@ -89,7 +89,7 @@ const Reviews = () => {
                         width={70}
                         height={70}
                         alt=""
-                        priority
+                        preload
                       />
                       {/* name */}
                       <div className="flex flex-col">

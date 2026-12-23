@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const project = projectData.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.name} | Project Details | Harsh Mistry (harshmistry / harshmisty)`,
+    title: `${project.name} | Harsh Mistry`,
     description: `${project.description}. View key features, integrations, and source code of project ${project.name} by Harsh Mistry.`,
     alternates: {
       canonical: `https://harsh-mistry.vercel.app/projects/${slug}`,

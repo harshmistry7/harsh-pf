@@ -10,7 +10,7 @@ const ProjectCard = ({ project }) => {
       <CardHeader>
         {/* image */}
         <div
-          className="relative w-full h-[300px] flex items-center justify-center bg-tertiary dark:bg-secondary/40 xl:bg-work_project_bg_light xl:bg-[110%]
+          className="relative w-full h-[300px] flex items-center justify-center bg-tertiary dark:bg-secondary/40 xl:bg-work_project_bg_light xl:bg-position-[110%]
           xl:dark:bg-work_project_bg_dark xl:bg-no-repeat overflow-hidden"
         >
           <Image
@@ -19,7 +19,7 @@ const ProjectCard = ({ project }) => {
             width={247}
             height={250}
             alt=""
-            priority
+            preload
           />
           {/* hover buttons */}
           <div className="flex gap-x-4">

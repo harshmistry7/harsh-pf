@@ -22,13 +22,13 @@ const Hero = () => {
           {/* text */}
           <div className="flex max-w-[600px] flex-col justify-center mx-auto xl:mx-0 text-center xl:text-left">
             <div className="text-sm uppercase font-semibold mb-4 text-primary tracking-[4px]">
-              Data Engineer
+              Software Engineer
             </div>
-            <h1 className="h1">Hello, My Name is Harsh Mistry</h1>
+            <h1 className="h1 mb-4">Hello, My Name is Harsh Mistry</h1>
             <p className="subtitle max-w-[490px] mx-auto xl:mx-0">
-              Data Engineer experienced in designing ETL/ELT pipelines, data
-              quality frameworks and cloud-native data solutions using
-              PySpark, Airflow and AWS services.
+              Software Engineer building web applications, custom business
+              systems and cloud-based solutions with React, Next.js, Node.js
+              and AWS.
             </p>
             {/* buttons */}
             <div className="flex flex-col gap-y-3 md:flex-row gap-x-3 mx-auto xl:mx-0 mb-12">
@@ -57,14 +57,14 @@ const Hero = () => {
           <div className="hidden xl:flex relative">
             {/* Badge1 */}
             <Badge
-              containerStyles="absolute top-[24%] -left-[5rem]"
+              containerStyles="absolute top-[24%] -left-[11rem]"
               icon={<RiBriefcase4Fill />}
               endCoutNum={3}
               badgeText="Years of Experience"
             />
             {/* badge 2 */}
             <Badge
-              containerStyles="absolute top-[80%] -left-[9rem]"
+              containerStyles="absolute top-[80%] -left-[12rem]"
               icon={<RiTodoFill />}
               endCoutNum={6}
               endCoutText="k"
@@ -85,7 +85,7 @@ const Hero = () => {
               <DevImg
                 containerStyles="bg-hero_shape w-[510px] h-[462px] bg-no-repeat relative bg-bottom "
                 imgSrc="/hero/developer.png"
-                alt="Harsh Mistry (harshmisty / harshmistry) - Software Developer & Data Engineer"
+                alt="Harsh Mistry, Software Engineer"
               />
             </div>
           </div>

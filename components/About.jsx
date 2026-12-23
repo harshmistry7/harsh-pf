@@ -1,7 +1,14 @@
 "use client";
 
 import DevImg from "./DevImg";
-import Image from "next/image";
+import { FaAws } from "react-icons/fa6";
+import {
+  SiClaude,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiReact,
+} from "react-icons/si";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   User2,
@@ -65,9 +72,14 @@ const QualificationData = [
     title: "Experience",
     data: [
       {
-        Company: "Crest Infosystems",
-        role: "Software Engineer L1 — Data Engineer",
-        years: "Jan 2026 - Present",
+        Company: "Crest Infosystems Pvt. Ltd.",
+        role: "Software Engineer L2",
+        years: "Jul 2026 - Present",
+      },
+      {
+        Company: "Crest Infosystems Pvt. Ltd.",
+        role: "Software Engineer L1",
+        years: "Jan 2026 - Jun 2026",
       },
       {
         Company: "Reliance Industries Limited",
@@ -82,20 +94,22 @@ const skillData = [
   {
     title: "Skills",
     data: [
+      { name: "JavaScript" },
+      { name: "React & Next.js" },
+      { name: "Node.js & Express" },
       { name: "Python" },
-      { name: "SQL" },
-      { name: "PySpark" },
-      { name: "Apache Airflow" },
-      { name: "Data Modeling & Warehousing" },
+      { name: "SQL & MongoDB" },
     ],
   },
   {
     title: "Tools",
     data: [
-      { imgPath: "/about/aws.svg" },
-      { imgPath: "/about/spark.svg" },
-      { imgPath: "/about/airflow.svg" },
-      { imgPath: "/about/glue.svg" },
+      { name: "React", icon: <SiReact size={40} /> },
+      { name: "Next.js", icon: <SiNextdotjs size={40} /> },
+      { name: "Node.js", icon: <SiNodedotjs size={40} /> },
+      { name: "MongoDB", icon: <SiMongodb size={40} /> },
+      { name: "AWS", icon: <FaAws size={40} /> },
+      { name: "Claude", icon: <SiClaude size={40} /> },
     ],
   },
 ];
@@ -106,7 +120,7 @@ const TimelineItem = ({ title, subtitle, years, index, total }) => {
     <div className="flex gap-x-4 group">
       {/* Timeline dot + line */}
       <div className="flex flex-col items-center pt-1">
-        <div className="w-[11px] h-[11px] rounded-full bg-blue-100 border-2 border-blue-500 flex-shrink-0 transition-transform duration-300 group-hover:scale-150 group-hover:bg-blue-500" />
+        <div className="w-[11px] h-[11px] rounded-full bg-blue-100 border-2 border-blue-500 shrink-0 transition-transform duration-300 group-hover:scale-150 group-hover:bg-blue-500" />
         {index < total - 1 && (
           <div className="w-px flex-1 bg-border mt-1 min-h-[24px]" />
         )}
@@ -167,12 +181,12 @@ const About = () => {
                 <TabsContent value="personal">
                   <div className="text-center xl:text-left">
                     <h3 className="h3 mb-4">
-                      Data Engineering — ETL, Lakehouse, and Analytics
+                      Software Engineering: Web Apps, ERP and Cloud
                     </h3>
                     <p className="subtitle max-w-xl mx-auto xl:mx-0">
-                      I design and build scalable ETL/ELT pipelines, enforce
-                      data quality, and enable analytics with cloud-native
-                      tooling and distributed processing.
+                      I design and build full-stack web applications and
+                      custom business systems, from responsive interfaces to
+                      secure APIs, databases and cloud deployment.
                     </p>
                     {/* Info grid */}
                     <div className="grid xl:grid-cols-2 gap-4 mb-12">
@@ -199,7 +213,7 @@ const About = () => {
                 <TabsContent value="qualification">
                   <div>
                     <h3 className="h3 mb-8 text-center xl:text-left">
-                      My Awesome Journey
+                      Experience &amp; Education
                     </h3>
                     <div className="grid md:grid-cols-2 gap-x-8 gap-y-8">
                       {/* Experience */}
@@ -248,7 +262,7 @@ const About = () => {
                 {/* Skills Tab */}
                 <TabsContent value="skills">
                   <div className="text-center xl:text-left">
-                    <h3 className="h3 mb-8">What I use Everyday</h3>
+                    <h3 className="h3 mb-8">Skills &amp; Tools</h3>
                     {/* Skills */}
                     <div className="mb-16">
                       <h4 className="text-xl font-semibold mb-2">Skills</h4>
@@ -268,16 +282,14 @@ const About = () => {
                     <div>
                       <h4 className="text-xl font-semibold mb-2">Tools</h4>
                       <div className="border-b border-border mb-4" />
-                      <div className="flex gap-x-8 justify-center xl:justify-start">
+                      <div className="flex flex-wrap gap-x-8 gap-y-4 justify-center xl:justify-start">
                         {getData(skillData, "Tools").data.map((item, index) => (
-                          <div key={index}>
-                            <Image
-                              src={item.imgPath}
-                              width={48}
-                              height={48}
-                              alt=""
-                              priority
-                            />
+                          <div
+                            key={index}
+                            className="flex flex-col items-center gap-y-2 text-sm text-muted-foreground"
+                          >
+                            <span className="text-primary">{item.icon}</span>
+                            {item.name}
                           </div>
                         ))}
                       </div>

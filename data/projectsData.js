@@ -1,6 +1,108 @@
 // src/data/projectsData.js
 export const projectData = [
   {
+    image: "/work/smapp/cover.png",
+    category: "react js",
+    name: "SmApp",
+    slug: "smapp",
+    description: "Practice Management App for a Tax & Accounting Firm",
+    link: "",
+    github: "",
+    status: "Live",
+    longDescription: [
+      "SmApp is the in-house practice app for Sandeep Mistry & Associates. It brings GST, Advance Tax, ITR, Accounts follow-ups and team tasks into one place, replacing scattered spreadsheets and phone calls.",
+      "It is built around how an Indian tax practice works: GSTR-1/3B stages, advance tax quarters, monthly document follow-ups and task handovers with approvals. Staff open one dashboard to see what is late, and each person sees only the clients they work on.",
+    ],
+    keywords: ["ERP", "GST", "Advance Tax", "ITR", "Task Management", "Access Control"],
+    techStack: ["React", "Vite", "Tailwind CSS", "TanStack Query", "Node.js", "Express", "MongoDB", "AWS S3", "Electron"],
+    keyFeatures: [
+      {
+        title: "Needs-Attention Dashboard",
+        points: [
+          "Lists unfiled GST returns, overdue advance tax, clients not contacted and late tasks together.",
+        ],
+      },
+      {
+        title: "Advance Tax Tracking",
+        points: ["Shows every client's four quarters in one colour-coded sheet, with paid and overdue totals."],
+      },
+      {
+        title: "Task Board",
+        points: ["Moves work through To Do, In Progress, Review and Done, with checklists and approvals."],
+      },
+      {
+        title: "Row-Level Access Control",
+        points: [
+          "Checks role, module, row scope and ownership on the server.",
+          "Opens access when a task is assigned and ends it when the task is done.",
+        ],
+      },
+    ],
+    keyIntegrations: [
+      {
+        title: "AWS S3",
+        points: ["Stores documents in a folder per client, financial year, module and month."],
+      },
+    ],
+    video: "/work/smapp/smapp-demo.mp4",
+    videoPoster: "/work/smapp/video-poster.jpg",
+    screenshots: [
+      { src: "/work/smapp/dashboard.jpg", label: "Dashboard" },
+      { src: "/work/smapp/advance-tax.jpg", label: "Advance Tax" },
+      { src: "/work/smapp/tasks.jpg", label: "Task Board" },
+      { src: "/work/smapp/row-level-access.jpg", label: "Row-Level Access" },
+      { src: "/work/smapp/files.jpg", label: "Client Files" },
+      { src: "/work/smapp/task-access.jpg", label: "Task-Based Access" },
+    ],
+  },
+  {
+    image: "/work/sm-associates/home-scroll.png",
+    category: "HTML",
+    name: "SM Associates Website",
+    slug: "sm-associates",
+    description: "Business Website for a Tax & Accounting Firm in Surat",
+    link: "https://smassociates.info/",
+    github: "",
+    status: "Live",
+    longDescription: [
+      "The public website of Sandeep Mistry & Associates, a tax consultancy and accounting firm in Surat. It presents the firm's accounting, taxation, auditing, GST and LIC services, with guides on tax saving and GST compliance.",
+      "The site connects to SmApp, the firm's internal app: contact enquiries and job applications submitted on the website go to the SmApp backend.",
+    ],
+    keywords: ["Business Website", "Tax Consultancy", "GST", "SEO", "Lead Generation"],
+    techStack: ["HTML", "Tailwind CSS", "JavaScript", "Swiper"],
+    keyFeatures: [
+      {
+        title: "Service Pages",
+        points: ["Gives accounting, taxation, auditing, GST registration and LIC services a page each."],
+      },
+      {
+        title: "Enquiry Form",
+        points: ["Validates contact requests and sends them to the firm's backend."],
+      },
+      {
+        title: "Careers Page",
+        points: ["Lists open jobs and accepts applications with a resume upload."],
+      },
+      {
+        title: "SEO Foundations",
+        points: ["Includes structured data, a sitemap, canonical URLs and social sharing tags."],
+      },
+    ],
+    keyIntegrations: [
+      {
+        title: "SmApp API",
+        points: ["Handles job listings, applications, resume uploads and website enquiries."],
+      },
+    ],
+    screenshots: [
+      { src: "/work/sm-associates/home.jpg", label: "Home" },
+      { src: "/work/sm-associates/services.jpg", label: "Services" },
+      { src: "/work/sm-associates/about.jpg", label: "About" },
+      { src: "/work/sm-associates/blog.jpg", label: "Blog" },
+      { src: "/work/sm-associates/contact.jpg", label: "Contact" },
+    ],
+  },
+  {
     image: "/work/1.png",
     category: "next js",
     name: "Digital Business",
@@ -116,7 +218,7 @@ export const projectData = [
     name: "Nexcent",
     slug: "nexcent",
     description: "Empowering Local Businesses with Smart Digital Growth",
-    link: "https://www.transformik.com/",
+    link: "",
     github: "",
     status: "Completed",
     longDescription: [

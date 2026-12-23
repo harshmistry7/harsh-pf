@@ -1,4 +1,4 @@
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { AlignJustify } from "lucide-react";
 
 //components
@@ -10,9 +10,12 @@ const MobileNav = () => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <AlignJustify className="cursor-pointer" />
+        <button type="button" aria-label="Open menu" className="flex items-center">
+          <AlignJustify />
+        </button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent aria-describedby={undefined}>
+        <SheetTitle className="sr-only">Menu</SheetTitle>
         <div className="flex flex-col items-center justify-between h-full py-8 ">
           <div className="flex flex-col items-center gap-y-32">
             <Logo />

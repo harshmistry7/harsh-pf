@@ -1,17 +1,19 @@
 import Form from "@/components/Form";
 import { MailIcon, HomeIcon, PhoneCall } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
+import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Contact Harsh Mistry | harshmistry | harshmisty",
+  title: "Contact | Harsh Mistry",
   description:
-    "Get in touch with Harsh Mistry (harshmistry / harshmisty), Software Developer and Data Engineer. Let's chat about collaboration opportunities in web development, data pipelines, and AI integrations.",
+    "Get in touch with Harsh Mistry, Software Engineer. Let's chat about collaboration opportunities in web development, custom ERP systems, and AI integrations.",
   alternates: {
     canonical: "https://harsh-mistry.vercel.app/contact",
   },
   openGraph: {
-    title: "Contact Harsh Mistry (harshmistry / harshmisty)",
+    title: "Contact Harsh Mistry",
     description:
-      "Get in touch with Harsh Mistry (harshmistry / harshmisty) for software development and data engineering opportunities.",
+      "Get in touch with Harsh Mistry for software engineering and web development opportunities.",
     url: "https://harsh-mistry.vercel.app/contact",
     type: "website",
   },
@@ -22,13 +24,13 @@ const Contact = () => {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact Harsh Mistry",
-    "description": "Contact details and communication form for Harsh Mistry (harshmistry / harshmisty).",
+    "description": "Contact details and communication form for Harsh Mistry.",
     "url": "https://harsh-mistry.vercel.app/contact",
     "mainEntity": {
       "@type": "Person",
       "name": "Harsh Mistry",
       "alternateName": ["harshmistry", "harshmisty"],
-      "jobTitle": "Software Developer & Data Engineer",
+      "jobTitle": "Software Engineer",
       "email": "harshmistryarm@gmail.com",
       "telephone": "+91 7016400310",
       "address": {
@@ -54,8 +56,8 @@ const Contact = () => {
               <span className='w-[30px] h-[2px] bg-primary'></span>
               <div>Say Hello 👋</div>
             </div>
-            <h1 className='h1 max-w-md mb-8'>Let's Work Together</h1>
-            <p className='subtitle max-w-[400px]'>Have a project in mind? I'm always excited to collaborate with passionate individuals and businesses.  Let's chat about how I can help you bring your vision to life.</p>
+            <h1 className='h1 max-w-md mb-8'>Let&apos;s Work Together</h1>
+            <p className='subtitle max-w-[400px]'>Have a project in mind? I&apos;m always excited to collaborate with passionate individuals and businesses.  Let&apos;s chat about how I can help you bring your vision to life.</p>
           </div>
           {/* illustration */} 
           <div className='hidden xl:flex w-full bg-contact_illustration_light
@@ -69,18 +71,24 @@ const Contact = () => {
             {/* mail */}
             <div className='flex items-center gap-x-8'>
               <MailIcon size={18} className='text-primary' />
-              <div>harshmistryarm@gmail.com</div>
+              <a href="mailto:harshmistryarm@gmail.com" className="hover:text-primary transition-colors">harshmistryarm@gmail.com</a>
             </div>
              {/* address */}
             <div className='flex items-center gap-x-8'>
               <HomeIcon size={18} className='text-primary' />
-              <div>Surat,India</div>
+              <div>Surat, India</div>
             </div >
              {/* phone */}
             <div className='flex items-center gap-x-8'>
               <PhoneCall size={18} className='text-primary' />
-              <div>+91 7016400310</div>
+              <a href="tel:+917016400310" className="hover:text-primary transition-colors">+91 7016400310</a>
             </div>
+            {/* whatsapp */}
+            <Button asChild className='gap-x-2 self-start'>
+              <a href="https://wa.me/917016400310?text=Hi%20Harsh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp size={20} aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </Button>
           </div>
           <Form />
         </div>

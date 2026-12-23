@@ -7,8 +7,8 @@ const Certifications = () => {
   return (
     <section className="py-12">
       <div className="container mx-auto">
-        <h2 className="section-title mb-8 text-center">Certifications</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <h2 className="section-title mb-8 text-center mx-auto">Certifications</h2>
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {certifications.map((cert, index) => (
             <div key={index} className="p-6 border border-border rounded-md">
               {cert.imgPath ? (

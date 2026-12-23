@@ -80,16 +80,16 @@ const Form = () => {
           <MessageSquare className="absolute top-4 right-6" size={20} />
         </div>
 
-        {/* Hidden API Key */}
+        {/* Web3Forms access key */}
         <input
           type="hidden"
-          name="apikey"
+          name="access_key"
           value={process.env.NEXT_PUBLIC_WEB3FORMS_KEY}
         />
 
         {/* Button */}
         <Button type="submit" className="flex items-center max-w-[166px] gap-x-1">
-          Let's Talk
+          Let&apos;s Talk
           <ArrowRightIcon size={20} />
         </Button>
       </form>
@@ -102,7 +102,7 @@ const Form = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3.5 bg-background dark:bg-card border border-border rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] backdrop-blur-sm select-none max-w-sm"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3.5 bg-background dark:bg-card border border-border rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] backdrop-blur-xs select-none max-w-sm"
           >
             {toast.type === "success" ? (
               <CheckCircle2 className="text-green-500 shrink-0" size={20} />
