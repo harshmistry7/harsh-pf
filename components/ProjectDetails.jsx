@@ -58,13 +58,15 @@ const extractGdriveId = (url = "") => {
 };
 
 /* ─── Main component ────────────────────────────────────────────────── */
-const ProjectDetails = ({ project }) => {
+const ProjectDetails = ({ project, related }) => {
   const {
     name,
     status,
     image,
     description,
     longDescription,
+    sections = [],
+    faqs = [],
     keywords = [],
     techStack = [],
     keyFeatures = [],
@@ -134,6 +136,11 @@ const ProjectDetails = ({ project }) => {
               </div>
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
                 {name}
+                {sections.length > 0 && (
+                  <span className="block mt-3 text-xl md:text-2xl font-semibold tracking-normal leading-snug text-muted-foreground">
+                    {description}
+                  </span>
+                )}
               </h1>
             </div>
 
@@ -178,7 +185,7 @@ const ProjectDetails = ({ project }) => {
             <div className="relative aspect-[4/3] rounded-2xl border border-border/40 overflow-hidden bg-muted/20 flex items-center justify-center p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
               <Image
                 src={image}
-                alt={name}
+                alt={screenshots.length > 0 ? `${name}: ${description}` : `${name} website`}
                 width={400}
                 height={300}
                 className="rounded-xl object-contain max-h-[85%] w-auto shadow-xs"
@@ -194,7 +201,7 @@ const ProjectDetails = ({ project }) => {
           <div className="lg:col-span-5 flex flex-col gap-8">
             {keywords.length > 0 && (
               <div>
-                <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">Keywords</h3>
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">Keywords</h2>
                 <div className="flex flex-wrap gap-2">
                   {keywords.map((kw) => (
                     <span key={kw} className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border border-border/60 bg-background text-foreground/80 cursor-default hover:border-primary/50 transition-colors">
@@ -207,7 +214,7 @@ const ProjectDetails = ({ project }) => {
 
             {techStack.length > 0 && (
               <div>
-                <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">Technology Stack</h3>
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">Technology Stack</h2>
                 <div className="flex flex-wrap gap-2">
                   {techStack.map((tech) => (
                     <span key={tech} className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border border-border bg-muted text-foreground/80 hover:text-primary hover:border-primary/50 transition-colors cursor-default">
@@ -223,7 +230,7 @@ const ProjectDetails = ({ project }) => {
           <div className="lg:col-span-7 flex flex-col gap-10">
             {keyFeatures.length > 0 && (
               <div>
-                <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4">Key Features</h3>
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4">Key Features</h2>
                 <ol className="flex flex-col gap-5 list-none">
                   {keyFeatures.map((feat, i) => (
                     <NumberedItem key={i} index={i} title={feat.title} points={feat.points} />
@@ -234,7 +241,7 @@ const ProjectDetails = ({ project }) => {
 
             {keyIntegrations.length > 0 && (
               <div>
-                <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4">Key Integrations</h3>
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4">Key Integrations</h2>
                 <ol className="flex flex-col gap-5 list-none">
                   {keyIntegrations.map((intg, i) => (
                     <NumberedItem key={i} index={i} title={intg.title} points={intg.points} />
@@ -245,15 +252,29 @@ const ProjectDetails = ({ project }) => {
           </div>
         </div>
 
+        {/* Case study */}
+        {sections.length > 0 && (
+          <div className="border-t border-border/30 pt-12 mb-16 grid gap-10 md:grid-cols-2 md:gap-x-12">
+            {sections.map(({ title, text }) => (
+              <section key={title}>
+                <h2 className="text-2xl font-bold text-foreground mb-3">{title}</h2>
+                {text.map((para) => (
+                  <p key={para} className="text-muted-foreground leading-relaxed mb-3">{para}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+        )}
+
         {/* Project Assets Section */}
         {(video || screenshots.length > 0) && (
           <div className="border-t border-border/30 pt-12">
-            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-8">Project Assets</h3>
+            <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-8">Project Assets</h2>
             
             {/* Video walkthrough if available */}
             {video && (
               <div className="mb-12">
-                <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">Video Cast</h4>
+                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">Video Cast</h3>
                 <div className="rounded-2xl border border-border/40 overflow-hidden bg-muted/10 shadow-md">
                   <div className="relative w-full aspect-video">
                     {isLocalVideo ? (
@@ -298,7 +319,7 @@ const ProjectDetails = ({ project }) => {
             {/* Screenshots Gallery Section (Featured Image + Thumbnail Carousel) */}
             {screenshots.length > 0 && (
               <div>
-                <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-6">Screenshots</h4>
+                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-6">Screenshots</h3>
                 
                 {/* 1. Large Featured Image */}
                 <div className="mb-6 flex flex-col items-center">
@@ -309,7 +330,7 @@ const ProjectDetails = ({ project }) => {
                     <Image
                       key={activeImageIndex}
                       src={screenshots[activeImageIndex].src}
-                      alt={screenshots[activeImageIndex].label}
+                      alt={screenshots[activeImageIndex].alt ?? screenshots[activeImageIndex].label}
                       fill
                       className="object-contain animate-in fade-in-0 duration-200"
                       sizes="(max-width: 1024px) 100vw, 800px"
@@ -369,7 +390,7 @@ const ProjectDetails = ({ project }) => {
                         >
                           <Image
                             src={shot.src}
-                            alt={shot.label}
+                            alt={shot.alt ?? shot.label}
                             fill
                             className="object-cover"
                             sizes="180px"
@@ -383,6 +404,37 @@ const ProjectDetails = ({ project }) => {
               </div>
             )}
           </div>
+        )}
+
+        {/* Questions */}
+        {faqs.length > 0 && (
+          <section className="border-t border-border/30 pt-12 mt-16">
+            <h2 className="text-2xl font-bold text-foreground mb-8">Questions from CA and tax firms</h2>
+            <dl className="grid gap-8 md:grid-cols-2 md:gap-x-12">
+              {faqs.map(({ question, answer }) => (
+                <div key={question}>
+                  <dt className="text-lg font-semibold text-foreground mb-2">{question}</dt>
+                  <dd className="text-muted-foreground leading-relaxed">{answer}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link
+              href="/contact"
+              className="mt-10 inline-flex items-center px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              Ask about software for your firm
+            </Link>
+          </section>
+        )}
+
+        {related && (
+          <p className="border-t border-border/30 pt-8 mt-16 text-muted-foreground">
+            Related project:{" "}
+            <Link href={`/projects/${related.slug}`} className="font-semibold text-primary hover:underline">
+              {related.name}
+            </Link>
+            , {related.description.charAt(0).toLowerCase() + related.description.slice(1)}.
+          </p>
         )}
 
       </div>

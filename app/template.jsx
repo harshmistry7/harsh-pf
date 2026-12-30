@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 //hooks
 import useScrollProgress from "@/hooks/useScrollProgress";
@@ -9,13 +10,19 @@ const variants = {
   hidden: { opacity: 0 },
   enter: { opacity: 1 },
 };
+// The first page is visible straight from the HTML; only later pages fade in
+let firstPageShown = false;
+
 const Template = ({ children }) => {
+  useEffect(() => {
+    firstPageShown = true;
+  }, []);
   const completion = useScrollProgress();
   return (
     <>
       <motion.div
         variants={variants}
-        initial="hidden"
+        initial={firstPageShown ? "hidden" : false}
         animate="enter"
         transition={{ type: "linear", delay: 0.2, duration: 0.4 }}
       >

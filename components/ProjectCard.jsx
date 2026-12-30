@@ -18,7 +18,7 @@ const ProjectCard = ({ project }) => {
             src={project.image}
             width={247}
             height={250}
-            alt=""
+            alt={`${project.name}: ${project.description}`}
             preload
           />
           {/* hover buttons */}
@@ -53,7 +53,11 @@ const ProjectCard = ({ project }) => {
         <Badge className="uppercase text-sm font-medium mb-2 absolute top-4 left-5">
           {project.category}
         </Badge>
-        <h4 className="h4 mb-1">{project.name}</h4>
+        <h3 className="h4 mb-1">
+          <Link href={`/projects/${project.slug}`} className="hover:text-primary transition-colors">
+            {project.name}
+          </Link>
+        </h3>
         <p className="text-muted-foreground text-lg mb-4">{project.description}</p>
 
         {/* Details link */}
@@ -61,7 +65,7 @@ const ProjectCard = ({ project }) => {
           href={`/projects/${project.slug}`}
           className="inline-flex items-center gap-x-1.5 text-sm font-medium text-primary hover:underline transition-colors"
         >
-          View Details
+          View Details<span className="sr-only"> of {project.name}</span>
           <ArrowRight size={14} />
         </Link>
       </div>

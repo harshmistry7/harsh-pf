@@ -2,45 +2,34 @@ import Form from "@/components/Form";
 import { MailIcon, HomeIcon, PhoneCall } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
+import { PERSON_ID, SITE_URL } from "@/lib/site";
+
+const title = "Hire a Freelance ERP & Web Developer | Contact Harsh Mistry";
+const description =
+  "Need a custom ERP, CA practice software, web app or AI automation? Contact Harsh Mistry, a freelance developer in Surat, by email, phone or WhatsApp.";
 
 export const metadata = {
-  title: "Contact | Harsh Mistry",
-  description:
-    "Get in touch with Harsh Mistry, Software Engineer. Let's chat about collaboration opportunities in web development, custom ERP systems, and AI integrations.",
-  alternates: {
-    canonical: "https://harsh-mistry.vercel.app/contact",
-  },
-  openGraph: {
-    title: "Contact Harsh Mistry",
-    description:
-      "Get in touch with Harsh Mistry for software engineering and web development opportunities.",
-    url: "https://harsh-mistry.vercel.app/contact",
-    type: "website",
+  title,
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: { title, description, url: "/contact", siteName: "Harsh Mistry", images: ["/og-image.jpg"], type: "website" },
+};
+
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Harsh Mistry",
+  url: `${SITE_URL}/contact`,
+  mainEntity: {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: "Harsh Mistry",
+    email: "harshmistryarm@gmail.com",
+    telephone: "+917016400310",
   },
 };
 
 const Contact = () => {
-  const contactPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Harsh Mistry",
-    "description": "Contact details and communication form for Harsh Mistry.",
-    "url": "https://harsh-mistry.vercel.app/contact",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Harsh Mistry",
-      "alternateName": ["harshmistry", "harshmisty"],
-      "jobTitle": "Software Engineer",
-      "email": "harshmistryarm@gmail.com",
-      "telephone": "+91 7016400310",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Surat",
-        "addressCountry": "India"
-      }
-    }
-  };
-
   return (
     <section>
       <script

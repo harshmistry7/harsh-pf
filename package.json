@@ -9,8 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "postbuild": "echo \"🗺 Generating sitemap...\" && next-sitemap"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.26",
@@ -24,7 +23,6 @@
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.95.0",
     "next": "^16.5.3",
-    "next-sitemap": "^4.2.3",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-countup": "^6.5.3",

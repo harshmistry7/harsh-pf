@@ -1,51 +1,37 @@
 import { projectData } from "@/data/projectsData";
 import ProjectsClient from "@/components/ProjectsClient";
+import { PERSON_ID, SITE_URL, projectUrl } from "@/lib/site";
+
+const title = "ERP, Web App & Website Projects | Harsh Mistry";
+const description =
+  "Projects by Harsh Mistry, including SmApp, a practice management app for a tax firm, plus business websites, Next.js and React apps.";
 
 export const metadata = {
-  title: "Projects | Harsh Mistry",
-  description:
-    "Explore the engineering and software development projects of Harsh Mistry. Showcase of full-stack apps, business systems, AI integrations, and cloud solutions.",
-  alternates: {
-    canonical: "https://harsh-mistry.vercel.app/projects",
-  },
-  openGraph: {
-    title: "Projects by Harsh Mistry",
-    description:
-      "Explore full-stack web and software engineering portfolio projects built by Harsh Mistry.",
-    url: "https://harsh-mistry.vercel.app/projects",
-    type: "website",
+  title,
+  description,
+  alternates: { canonical: "/projects" },
+  openGraph: { title, description, url: "/projects", siteName: "Harsh Mistry", images: ["/og-image.jpg"], type: "website" },
+};
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Projects by Harsh Mistry",
+  description,
+  url: `${SITE_URL}/projects`,
+  creator: { "@id": PERSON_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: projectData.map(({ slug, name }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: projectUrl(slug),
+      name,
+    })),
   },
 };
 
 const Projects = () => {
-  const collectionSchema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Projects Showcase by Harsh Mistry",
-    "description": "A collection of software development, AI, and web projects by Harsh Mistry.",
-    "url": "https://harsh-mistry.vercel.app/projects",
-    "creator": {
-      "@type": "Person",
-      "name": "Harsh Mistry",
-      "alternateName": ["harshmistry", "harshmisty"]
-    },
-    "about": {
-      "@type": "Thing",
-      "name": "Software Engineering, Web Development, and AI/ML Projects"
-    },
-    "mainEntity": {
-      "@type": "ItemList",
-      "numberOfItems": projectData.length,
-      "itemListElement": projectData.map((project, index) => ({
-        "@type": "ListItem",
-        "position": index + 1,
-        "url": `https://harsh-mistry.vercel.app/projects/${project.slug}`,
-        "name": project.name,
-        "description": project.description
-      }))
-    }
-  };
-
   return (
     <>
       <script

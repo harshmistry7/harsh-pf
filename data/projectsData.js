@@ -5,15 +5,74 @@ export const projectData = [
     category: "react js",
     name: "SmApp",
     slug: "smapp",
-    description: "Practice Management App for a Tax & Accounting Firm",
+    description: "Practice management software for CA, tax and accounting firms",
+    updated: "2026-12-30",
+    seoTitle: "CA Practice Management Software & ERP: SmApp | Harsh Mistry",
+    seoDescription:
+      "SmApp is a custom practice ERP that tracks GST, advance tax, ITR and staff tasks for a tax firm in Surat. See how it works, or ask for one for your CA firm.",
     link: "",
     github: "",
     status: "Live",
     longDescription: [
-      "SmApp is the in-house practice app for Sandeep Mistry & Associates. It brings GST, Advance Tax, ITR, Accounts follow-ups and team tasks into one place, replacing scattered spreadsheets and phone calls.",
+      "SmApp is a custom practice management app (a small ERP) for CA, tax and accounting offices. I built it for Sandeep Mistry & Associates, a tax consultancy and accounting firm in Surat. It brings GST, Advance Tax, ITR, Accounts follow-ups and team tasks into one place, replacing scattered spreadsheets and phone calls.",
       "It is built around how an Indian tax practice works: GSTR-1/3B stages, advance tax quarters, monthly document follow-ups and task handovers with approvals. Staff open one dashboard to see what is late, and each person sees only the clients they work on.",
     ],
-    keywords: ["ERP", "GST", "Advance Tax", "ITR", "Task Management", "Access Control"],
+    sections: [
+      {
+        title: "The problem in a CA or tax office",
+        text: [
+          "Every client has several deadlines running at once: GSTR-1 and GSTR-3B each month, four advance tax instalments, an income tax return, and books that need bank statements and bills before anyone can start.",
+          "When that lives in separate spreadsheets, nobody can answer simple questions quickly. Which returns are still not filed? Who has not sent their documents? Who is working on this client? SmApp answers them on the first screen.",
+        ],
+      },
+      {
+        title: "GST return tracking",
+        text: [
+          "Each client's GSTR-1 and GSTR-3B is marked as not started, in progress or filed for the month. The dashboard shows how many are filed and carries forward the ones missed in earlier months.",
+        ],
+      },
+      {
+        title: "Advance tax for every client on one sheet",
+        text: [
+          "All four instalments (15 June, 15 September, 15 December and 15 March) sit side by side for each client, coloured by paid, unpaid and overdue. Totals show how much is still due for the quarter.",
+        ],
+      },
+      {
+        title: "Document follow-ups and client files",
+        text: [
+          "Monthly follow-ups record which clients have been contacted and which documents have arrived. Files are saved by client, financial year, module and month, so a November purchase bill is always in the same place.",
+        ],
+      },
+      {
+        title: "Staff see only their own clients",
+        text: [
+          "Access is checked on the server for every request, by role, module, client and ownership. If a team member is given a task on another client, access opens for that task and closes when it is done.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get software like this for my CA firm?",
+        answer:
+          "Yes. I build custom practice software as a freelance developer. It starts with how your office already works, so the modules, stages and access rules can be different from the ones shown here.",
+      },
+      {
+        question: "Does SmApp file GST or income tax returns?",
+        answer:
+          "No. It tracks the work around filing: what is due, what is waiting on the client, who is doing it and what is finished. Filing still happens on the government portals.",
+      },
+      {
+        question: "When does custom software make more sense than a ready-made product?",
+        answer:
+          "If a ready-made practice management product fits your office, it is usually quicker and cheaper. Custom software makes sense when your team keeps working around the product, needs its own access rules, or wants it connected to other systems such as your website.",
+      },
+      {
+        question: "Does it work on a desktop?",
+        answer: "Yes. SmApp is a web app, and it is also packaged as a desktop app with Electron.",
+      },
+    ],
+    related: "sm-associates",
+    keywords: ["CA Practice ERP", "GST", "Advance Tax", "ITR", "Task Management", "Access Control"],
     techStack: ["React", "Vite", "Tailwind CSS", "TanStack Query", "Node.js", "Express", "MongoDB", "AWS S3", "Electron"],
     keyFeatures: [
       {
@@ -47,12 +106,12 @@ export const projectData = [
     video: "/work/smapp/smapp-demo.mp4",
     videoPoster: "/work/smapp/video-poster.jpg",
     screenshots: [
-      { src: "/work/smapp/dashboard.jpg", label: "Dashboard" },
-      { src: "/work/smapp/advance-tax.jpg", label: "Advance Tax" },
-      { src: "/work/smapp/tasks.jpg", label: "Task Board" },
-      { src: "/work/smapp/row-level-access.jpg", label: "Row-Level Access" },
-      { src: "/work/smapp/files.jpg", label: "Client Files" },
-      { src: "/work/smapp/task-access.jpg", label: "Task-Based Access" },
+      { src: "/work/smapp/dashboard.jpg", label: "Dashboard", alt: "SmApp dashboard showing unfiled GST returns, overdue advance tax and late tasks" },
+      { src: "/work/smapp/advance-tax.jpg", label: "Advance Tax", alt: "Advance tax sheet with four quarterly instalments for each client" },
+      { src: "/work/smapp/tasks.jpg", label: "Task Board", alt: "Task board for a CA office with To Do, In Progress, Review and Done columns" },
+      { src: "/work/smapp/row-level-access.jpg", label: "Row-Level Access", alt: "Client record showing which staff can see GST, accounts and advance tax" },
+      { src: "/work/smapp/files.jpg", label: "Client Files", alt: "Client documents organised by financial year, module and month" },
+      { src: "/work/smapp/task-access.jpg", label: "Task-Based Access", alt: "Document upload task that gives a staff member temporary access" },
     ],
   },
   {
@@ -60,7 +119,12 @@ export const projectData = [
     category: "HTML",
     name: "SM Associates Website",
     slug: "sm-associates",
-    description: "Business Website for a Tax & Accounting Firm in Surat",
+    description: "Business website for a tax consultancy and accounting firm in Surat",
+    updated: "2026-12-30",
+    seoTitle: "Tax & Accounting Firm Website Design: SM Associates | Harsh Mistry",
+    seoDescription:
+      "How I built the website for Sandeep Mistry & Associates, a tax firm in Surat: service pages, GST guides, careers, and enquiries sent straight to their app.",
+    related: "smapp",
     link: "https://smassociates.info/",
     github: "",
     status: "Live",
@@ -95,11 +159,11 @@ export const projectData = [
       },
     ],
     screenshots: [
-      { src: "/work/sm-associates/home.jpg", label: "Home" },
-      { src: "/work/sm-associates/services.jpg", label: "Services" },
-      { src: "/work/sm-associates/about.jpg", label: "About" },
-      { src: "/work/sm-associates/blog.jpg", label: "Blog" },
-      { src: "/work/sm-associates/contact.jpg", label: "Contact" },
+      { src: "/work/sm-associates/home.jpg", label: "Home", alt: "Home page of the Sandeep Mistry & Associates tax consultancy website" },
+      { src: "/work/sm-associates/services.jpg", label: "Services", alt: "Services page listing accounting, taxation, auditing and GST registration" },
+      { src: "/work/sm-associates/about.jpg", label: "About", alt: "About page of the Surat tax consultancy website" },
+      { src: "/work/sm-associates/blog.jpg", label: "Blog", alt: "Tax saving and GST compliance guides on the website" },
+      { src: "/work/sm-associates/contact.jpg", label: "Contact", alt: "Contact page with the enquiry form" },
     ],
   },
   {
@@ -107,6 +171,7 @@ export const projectData = [
     category: "next js",
     name: "Digital Business",
     slug: "digital-business",
+    seoTitle: "Digital Business: Next.js Business Website | Harsh Mistry",
     description: "Your One-Stop Solution for Digital Transformation",
     link: "https://digital-buisness.vercel.app/",
     github: "https://github.com/harshmistry7/Digital-Buisness.git",
@@ -135,8 +200,9 @@ export const projectData = [
     category: "next js",
     name: "Portfolio Website",
     slug: "portfolio-website",
+    seoTitle: "Portfolio Website Built with Next.js | Harsh Mistry",
     description: "Your Online Portfolio Showcase",
-    link: "https://www.harshmistry.tech",
+    link: "https://harsh-mistry.vercel.app",
     github: "",
     status: "Live",
     longDescription: [
@@ -162,6 +228,7 @@ export const projectData = [
     category: "HTML",
     name: "Zone",
     slug: "zone",
+    seoTitle: "Zone: Drone Operations Website | Harsh Mistry",
     description: "A Platform for Streamlining Drone Operations",
     link: "https://harshmistry7.github.io/Zone/",
     github: "https://github.com/harshmistry7/Zone.git",
@@ -190,23 +257,27 @@ export const projectData = [
     category: "next js",
     name: "Transformik",
     slug: "transformik",
-    description: "AI-Powered Solutions for Business Transformation",
+    description: "A directory for discovering AI tools",
+    updated: "2026-12-30",
+    seoTitle: "Transformik: AI Tools Directory Built with Next.js | Harsh Mistry",
+    seoDescription:
+      "Transformik is a Next.js directory where people browse AI tools, chatbots, writing assistants and coding tools by category, with reviews and a blog.",
     link: "https://www.transformik.com/",
     github: "",
     status: "Live",
     longDescription: [
-      "Transformik is an AI-powered platform that helps businesses automate workflows, gain insights from data, and accelerate digital transformation.",
+      "Transformik is an AI tools directory. Visitors browse chatbots, writing assistants, coding tools and other AI products by category, read about each one, and follow new releases on the blog.",
     ],
-    keywords: ["AI", "Business", "Automation", "Next.js"],
+    keywords: ["AI Tools", "Directory", "Next.js"],
     techStack: ["Next.js", "AI/ML", "Tailwind CSS", "Vercel"],
     keyFeatures: [
       {
-        title: "AI Automation",
-        points: ["Automates repetitive business workflows using AI."],
+        title: "Browse by Category",
+        points: ["Groups AI tools into categories, with the latest additions listed first."],
       },
       {
-        title: "Data Insights",
-        points: ["Provides actionable insights from business data."],
+        title: "AI Blog",
+        points: ["Publishes articles about AI tools alongside the directory."],
       },
     ],
     keyIntegrations: [],
@@ -217,6 +288,7 @@ export const projectData = [
     category: "react js",
     name: "Nexcent",
     slug: "nexcent",
+    seoTitle: "Nexcent: React Website for Local Businesses | Harsh Mistry",
     description: "Empowering Local Businesses with Smart Digital Growth",
     link: "",
     github: "",
@@ -240,8 +312,9 @@ export const projectData = [
     category: "react js",
     name: "The Branded Sapiens",
     slug: "the-branded-sapiens",
+    seoTitle: "The Branded Sapiens: React Marketing Agency Website | Harsh Mistry",
     description: "Empowering Social Media Strategies for TBS, a Leading Marketing Agency",
-    link: "https://www.thebrandedsapiens.com/",
+    link: "",
     github: "https://github.com/harshmistry7/TBS.git",
     status: "Live",
     longDescription: [
@@ -267,6 +340,7 @@ export const projectData = [
     category: "HTML",
     name: "Cyber Security Club ADIT",
     slug: "cyber-security-club-adit",
+    seoTitle: "Cyber Security Club ADIT: College Club Website | Harsh Mistry",
     description: "Your One-Stop Shop for Cybersecurity Resources",
     link: "https://harshmistry7.github.io/cscadit/",
     github: "https://github.com/harshmistry7/cscadit.git",
@@ -294,6 +368,7 @@ export const projectData = [
     category: "HTML",
     name: "Graphixcy",
     slug: "graphixcy",
+    seoTitle: "Graphixcy: Branding & Design Portfolio Website | Harsh Mistry",
     description: "Your Visual Identity Architect",
     link: "https://harshmistry7.github.io/resume/",
     github: "https://github.com/harshmistry7/resume.git",

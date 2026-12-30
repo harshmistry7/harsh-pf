@@ -21,8 +21,11 @@ const Work = () => {
         <div className="max-w-[400px] mx-auto xl:mx-0 xl:w-[340px] xl:shrink-0 text-center xl:text-left mb-12 xl:h-[400px] flex flex-col justify-center items-center xl:items-start">
           <h2 className="section-title mb-4">Latest Projects</h2>
           <p className="subtitle mb-8">
-            Highlights of my recent work: business systems, full-stack web apps
-            and company websites.
+            Business systems, web apps and company websites, including{" "}
+            <Link href="/projects/smapp" className="text-primary hover:underline">
+              practice management software for a tax firm
+            </Link>
+            .
           </p>
           <Link href="/projects">
             <Button>All Projects</Button>
