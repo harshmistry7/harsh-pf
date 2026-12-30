@@ -28,8 +28,8 @@ export const metadata = {
   // Title, text and image fall back to each page's Open Graph values
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
-  // Search Console: add the code from its "HTML tag" option in Vercel
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  // Google Search Console ownership; removing this un-verifies the site
+  verification: { google: "3-krtLAuDwimxYLaWFaNe7WgZZZzIJ7SuVjppZg7-RI" },
 };
 
 const siteSchema = {
