@@ -1,9 +1,9 @@
 import { projectData } from "@/data/projectsData";
-import { SITE_URL, projectUrl } from "@/lib/site";
+import { PORTRAIT_URL, SITE_URL, projectUrl } from "@/lib/site";
 
 export default function sitemap() {
   return [
-    { url: SITE_URL },
+    { url: SITE_URL, images: [PORTRAIT_URL] },
     { url: `${SITE_URL}/projects` },
     ...projectData.map(({ slug, image, screenshots, updated }) => ({
       url: projectUrl(slug),

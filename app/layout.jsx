@@ -3,7 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { PERSON_ID, SITE_URL } from "@/lib/site";
+import { PERSON_ID, PORTRAIT_URL, SITE_URL } from "@/lib/site";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
@@ -41,7 +41,7 @@ const siteSchema = {
       name: "Harsh Mistry",
       alternateName: "harshmistry",
       url: SITE_URL,
-      image: `${SITE_URL}/hero/developer.png`,
+      image: PORTRAIT_URL,
       jobTitle: "Software Engineer",
       description,
       address: { "@type": "PostalAddress", addressLocality: "Surat", addressRegion: "Gujarat", addressCountry: "IN" },
@@ -58,8 +58,9 @@ const siteSchema = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: "Harsh Mistry",
-      alternateName: "Harsh Mistry Portfolio",
-      url: SITE_URL,
+      // Fallback site names for Google, in order of preference
+      alternateName: ["Harsh Mistry Portfolio", "harsh-mistry.vercel.app"],
+      url: `${SITE_URL}/`,
       publisher: { "@id": PERSON_ID },
     },
   ],
